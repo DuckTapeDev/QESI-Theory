@@ -70,10 +70,14 @@ def from_chronon(chi: float) -> QESIUnits:
     return from_frequency(1.0 / chi)
 
 def photon_energy_period_identity(f: float) -> bool:
-    """Verify that ε = h f and χ = 1/f are ordinary photon relations."""
+    """Verify that ε = h f and χ = 1/f are ordinary photon relations.
+
+    Uses a relative tolerance appropriate to double-precision arithmetic.
+    """
     u = from_frequency(f)
-    return (abs(u.epsilon - H * f) < 1e-40 and
-            abs(u.chi - 1.0 / f) < 1e-50)
+    rel_eps = abs(u.epsilon - H * f) / (H * f)
+    rel_chi = abs(u.chi - 1.0 / f) / (1.0 / f)
+    return rel_eps < 1e-12 and rel_chi < 1e-12
 
 def planck_time() -> float:
     """Conventional Planck time t_P = sqrt(ℏ G / c^5). Inherits G uncertainty."""
@@ -121,14 +125,14 @@ class QESIBaselineTests(unittest.TestCase):
         f = 5.0e14
         self.assertTrue(photon_energy_period_identity(f))
         u = from_frequency(f)
-        self.assertAlmostEqual(u.lambda_, C / f, delta=1e-10)
-        self.assertAlmostEqual(u.epsilon, H * f, delta=1e-40)
+        self.assertAlmostEqual(u.lambda_ / (C / f), 1.0, delta=1e-12)
+        self.assertAlmostEqual(u.epsilon / (H * f), 1.0, delta=1e-12)
 
     def test_chronon_roundtrip(self):
         chi = 1.0e-15
         u = from_chronon(chi)
-        self.assertAlmostEqual(u.chi, chi, delta=1e-20)
-        self.assertAlmostEqual(u.frequency, 1.0 / chi, delta=1e-10)
+        self.assertAlmostEqual(u.chi / chi, 1.0, delta=1e-12)
+        self.assertAlmostEqual(u.frequency * chi, 1.0, delta=1e-12)
 
     def test_planck_2pi_relationship(self):
         res = check_planck_normalization()

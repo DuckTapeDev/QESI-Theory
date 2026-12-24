@@ -50,22 +50,23 @@ class QESIUnits:
     frequency: float    # Hz
 
     def __post_init__(self):
-        assert self.chi > 0
-        assert self.lambda_ > 0
-        assert self.epsilon > 0
+        if not all(math.isfinite(x) and x > 0 for x in (self.chi, self.lambda_, self.epsilon, self.frequency)):
+            raise ValueError("All unit values and frequency must be finite and positive")
 
 def from_frequency(f_chi: float) -> QESIUnits:
     """Compute units from a reference frequency fχ (Hz)."""
-    if f_chi <= 0:
+    if not math.isfinite(f_chi) or f_chi <= 0:
         raise ValueError("Frequency must be positive")
     chi = 1.0 / f_chi
     lam = C * chi
     eps = H / chi          # = H * f_chi  (ordinary photon energy)
+    if not all(math.isfinite(x) and x > 0 for x in (chi, lam, eps)):
+        raise ValueError("Reference frequency outside representable finite unit range")
     return QESIUnits(chi=chi, lambda_=lam, epsilon=eps, frequency=f_chi)
 
 def from_chronon(chi: float) -> QESIUnits:
     """Compute units from a Chronon value χ (seconds)."""
-    if chi <= 0:
+    if not math.isfinite(chi) or chi <= 0:
         raise ValueError("Chronon must be positive")
     return from_frequency(1.0 / chi)
 
@@ -121,6 +122,27 @@ def check_historical_discrepancy(chi: float = HISTORICAL_CHI) -> dict:
     }
 
 class QESIBaselineTests(unittest.TestCase):
+    def test_reject_invalid_frequency_and_chronon(self):
+        for value in (-1.0, 0.0, float("nan"), float("inf"), float("-inf")):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    from_frequency(value)
+                with self.assertRaises(ValueError):
+                    from_chronon(value)
+
+    def test_reject_invalid_direct_dataclass(self):
+        with self.assertRaises(ValueError):
+            QESIUnits(chi=-1.0, lambda_=1.0, epsilon=1.0, frequency=1.0)
+
+    def test_independent_published_reference_sanity(self):
+        # SI defining constants are exact; photon wavelength at 1 Hz = c meters,
+        # photon energy at 1 Hz = h joules. These are definition checks, not
+        # independent physical validation or new predictions.
+        units = from_frequency(1.0)
+        self.assertEqual(units.chi, 1.0)
+        self.assertEqual(units.lambda_, 299792458.0)
+        self.assertEqual(units.epsilon, 6.62607015e-34)
+
     def test_identity_optical_frequency(self):
         f = 5.0e14
         self.assertTrue(photon_energy_period_identity(f))
@@ -181,4 +203,4 @@ if __name__ == "__main__":
         print(f"  {k}: {v}")
 
     print("\nRunning automated tests...")
-    unittest.main(argv=[''], exit=False, verbosity=2)
+    unittest.main(argv=[''], exit=True, verbosity=2)

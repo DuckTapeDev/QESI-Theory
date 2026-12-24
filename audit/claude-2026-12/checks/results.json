@@ -1,0 +1,144 @@
+{
+  "C1": {
+    "tP_s": 5.391246448313605e-44,
+    "EP_J": 1956081636.698373,
+    "h_over_tP_J": 12290423399.347012,
+    "hbar_over_tP_J": 1956081636.6983728,
+    "ratio": 6.283185307179585,
+    "h_over_EP_div_tP": 6.2831853071795845,
+    "h_closure_chi_s": 1.3513850782846837e-43,
+    "h_closure_eps_J": 4903169538.034626,
+    "G_numeric_mixed_chi_eq_tP": 6.2831853071795845,
+    "G_numeric_h_closure": 1.0000000000000002,
+    "G_numeric_hbar_closure": 0.9999999999999998
+  },
+  "C2": {
+    "dimensional_rank": 3,
+    "free_parameters_once_c_h_fixed": 1
+  },
+  "C3": {
+    "alpha": 0.007297352564333014,
+    "GM_over_rc2_GPS": 1.6697047593316221e-10,
+    "Rydberg_over_mc2": 2.662567722408881e-05,
+    "worst_relative_change_over_2000_references": 6.661338147750939e-16
+  },
+  "C4": {
+    "beta_composed": 0.8823529411764707,
+    "rule_applied_twice": 0.64,
+    "rule_applied_once_to_composed_boost": 0.4705882352941175,
+    "boost_then_inverse_returns_factor": 0.64,
+    "photon_rule_eps_ratio_beta0.6": 1.25,
+    "photon_SR_head_on": 2.0,
+    "photon_SR_transverse": 1.25,
+    "photon_SR_receding": 0.5
+  },
+  "C5": {
+    "GPS_net_us_per_day": 38.57523580563793,
+    "GPS_potential_only_us_per_day": 45.684377880661486,
+    "product_with_locally_measured_speed_is_exact": true,
+    "product_with_coordinate_speed_leading_error": "x**2",
+    "that_error_at_GPS": 2.7879139833346694e-20,
+    "that_error_at_r_equals_10GM_c2": 0.014185105674219933
+  },
+  "C6": {
+    "by_type": {
+      "scalar": {
+        "components": 1,
+        "wrong_sign": 0
+      },
+      "vector": {
+        "components": 4,
+        "wrong_sign": 1
+      },
+      "symmetric rank 2": {
+        "components": 10,
+        "wrong_sign": 3
+      },
+      "antisymmetric rank 2": {
+        "components": 6,
+        "wrong_sign": 3
+      },
+      "general rank 2": {
+        "components": 16,
+        "wrong_sign": 6
+      },
+      "general rank 3": {
+        "components": 64,
+        "wrong_sign": 28
+      },
+      "general rank 4": {
+        "components": 256,
+        "wrong_sign": 120
+      }
+    },
+    "core": 76,
+    "dynamic": 23,
+    "total_components_no_symmetry": 411,
+    "total_components_max_symmetry_assumed": 97,
+    "scalar_couplings_quadratic_cubic_quartic": {
+      "2": 91,
+      "3": 455,
+      "4": 1820
+    },
+    "scalar_couplings_total": 2366
+  },
+  "C7": {
+    "1D_lambda_eq_c_chi": {
+      "theory_growth_per_step": 1.0,
+      "measured_growth_last_step": 1.0838559363152562,
+      "amplification_after_steps": 14.321255218412126
+    },
+    "2D_lambda_eq_c_chi": {
+      "theory_growth_per_step": 5.828427124746191,
+      "measured_growth_last_step": 5.572923433848304,
+      "amplification_after_steps": 580556600896849.9
+    },
+    "3D_lambda_eq_c_chi": {
+      "theory_growth_per_step": 9.898979485566356,
+      "measured_growth_last_step": 9.40380774034302,
+      "amplification_after_steps": 1.454349522794557e+19
+    },
+    "3D_chi_reduced_to_0.99_lambda_over_c_sqrt3": {
+      "measured_growth_last_step": 0.9199489762852575,
+      "amplification_after_steps": 4.4487712673650135
+    }
+  },
+  "C8": {
+    "SI": 7714994704.99777,
+    "QESI_chi_eq_Planck_time": 1.8342792900206903e+57,
+    "QESI_chi_eq_1fs": 321.031431175393,
+    "ordinary_column_scaling": 1.2631850428845026,
+    "tP_in_float32_is_subnormal": true,
+    "one_second_in_tP_overflows_float32": true
+  },
+  "C9": {
+    "u_rel_tP": 1.1237133482162924e-05,
+    "ratio_to_1e-18_clock": 11237133482162.924,
+    "seconds_per_day_equivalent": 0.9708883328588767,
+    "rule_of_three_10000_trials": 0.0003
+  },
+  "C10": {
+    "div_T_equals_EOM_times_grad_phi_on_Schwarzschild": true,
+    "K_units_for_dimensionless_field": "J/m",
+    "K_units_for_chi_field_in_seconds": "J m^-1 s^-2"
+  },
+  "C11": {
+    "best_T_numeric": 0.24999813332711113,
+    "best_T_theory": 0.25,
+    "var_min_numeric": 10.873127314139278,
+    "var_min_theory": 10.87312731383618,
+    "phase_sigma_MC_C0.6": 0.01659520646314605,
+    "phase_sigma_theory": 0.016666666666666666
+  },
+  "C12": {
+    "annual_solar_potential_amplitude": 1.6492438694924998e-10,
+    "delta_kappa_reach_for_1e-18_ratio": 6.063384672805951e-09,
+    "alpha0_squared_max_Cassini_2sigma": 1.250015625195315e-05,
+    "alpha0_max": 0.003535556003226812,
+    "redshift_per_metre": 1.0915097049885998e-16,
+    "Sr_visibility_1m_1s": 0.9891877301394364,
+    "Sr_phase_rad_1m_1s": 0.2943713359875229,
+    "metre_seconds_to_first_visibility_zero": 10.672209789213142,
+    "kappa_C_reach_1e-18_contrast_swing_0.5": 2e-18
+  }
+}
